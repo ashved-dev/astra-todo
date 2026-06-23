@@ -1,0 +1,24 @@
+{
+  "name": "astra-todo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "cross-env PORT=4000 DATABASE_URL=\"postgresql://astra:astra_dev_password@localhost:5434/astra_dev\" JWT_SECRET=local_dev_secret CLIENT_URL=http://localhost:5173 concurrently -k \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspaces",
+    "migrate": "npm run migrate --workspace server",
+    "test": "cross-env NODE_ENV=test npm run test --workspace server",
+    "e2e": "playwright test --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "playwright": "^1.54.2",
+    "typescript": "^5.7.2"
+  }
+}
